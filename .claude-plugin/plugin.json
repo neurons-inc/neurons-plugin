@@ -1,6 +1,6 @@
 {
   "name": "neurons",
-  "version": "0.20.4",
+  "version": "0.20.5",
   "description": "Neurons predictions in Claude: your analyses through the Neurons MCP, and how to read the results.",
   "author": {
     "name": "Neurons Inc.",
@@ -8,6 +8,9 @@
   },
   "homepage": "https://www.neuronsinc.com",
   "privacyPolicyUrl": "https://www.neuronsinc.com/legal/privacy-policy",
+  "termsOfServiceUrl": "https://www.neuronsinc.com/legal/terms-and-conditions",
+  "supportUrl": "https://www.neuronsinc.com/contact",
+  "documentationUrl": "https://knowledge.neuronsinc.com/neurons-in-claude-and-chatgpt",
   "repository": "https://github.com/neurons-inc/neurons-plugin",
   "license": "MIT",
   "keywords": ["neurons", "creative", "attention", "advertising", "mcp"]
