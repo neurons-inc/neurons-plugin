@@ -5,7 +5,7 @@ description: Use when the person wants to judge a campaign or any large set of N
 
 # Building campaign audits
 
-A campaign audit is the Neurons hub's **Campaign Insights**: a set of assets, picked or filtered, with one purpose, read together. Neurons gives the mean NIS, how many assets sit in each band, the distribution, and per power (Attention, Emotion, Cognition, Memory) what's working and what needs fixing across the set, with recommendations. Neurons has no "campaign" object: a campaign is whatever set of assets the person chooses.
+A campaign audit is the Neurons hub's **Campaign Insights**: a set of assets, picked or filtered, read together. Neurons gives the mean NIS, how many assets sit in each band, the distribution, and per power (Attention, Emotion, Cognition, Memory) what's working and what needs fixing across the set, with recommendations. Neurons has no "campaign" object: a campaign is whatever set of assets the person chooses.
 
 This skill covers the campaign view. For one asset or a few side by side, use `building-neurons-reports`; its rules on images (section 5, getting the images in) and on metric rows against benchmarks (section 4) apply here too. Read numbers with the rules in `reading-neurons-results`.
 
@@ -16,17 +16,17 @@ Choose them as the hub does, in one of two ways. Never both in one call.
 - **Picked**: open the picker with `pick_assets` (or `find_assets` where the picker isn't shown), wait for the picks with `wait_for_picks`, and use exactly the analysis ids the person picks.
 - **By filter**: upload dates (`created_from`, `created_to`, as YYYY-MM-DD), a workspace or folders, the objective's platform, the objective's use case (`usecase_categories`, `usecase_subcategories`: print, out of home, display, social and so on, which platform often leaves as not applicable), the source (all, facebook, linkedin, or none for uploaded assets) and the asset type (image, video, mixed media). Turn "our Q3 Instagram ads" or "our print ads" into a filter and say back what you used.
 
-One audit covers one purpose (brand building or conversion). Neurons sets the minimum and maximum number of assets per audit; if a selection is outside them, starting says so with the numbers, and you pass that on. Ask for the purpose when it isn't clear. Never invent a number of campaigns: there are only the assets the selection covers.
+Neurons sets the minimum and maximum number of assets per audit; if a selection is outside them, starting says so with the numbers, and you pass that on. Never invent a number of campaigns: there are only the assets the selection covers.
 
 ## 2. Quick numbers: `campaign_stats`
 
 `campaign_stats` answers at once and runs no model: the asset count, mean NIS with its band, assets per band, the one-point distribution and the platforms. Use it for "how did this campaign score?" and to check a selection before an audit. It says nothing about why; for that, run an audit.
 
-Once the assets are chosen (section 1), call `campaign_stats` first for "score these as one campaign" or "how did this campaign do?": it is instant, and hosts with MCP apps show its numbers as a card. For the why, `list_campaign_audits` lists existing audits by title, purpose, asset count and date, but not which assets they read. So name one only as a likely match ("an audit called X, with N assets, may cover these"), never as a fact. Read it with `get_campaign_audit` only if the person wants the why. Offer a new audit (section 3) when none looks like a match.
+Once the assets are chosen (section 1), call `campaign_stats` first for "score these as one campaign" or "how did this campaign do?": it is instant, and hosts with MCP apps show its numbers as a card. For the why, `list_campaign_audits` lists existing audits by title, asset count and date (and purpose, for older audits that have one), but not which assets they read. So name one only as a likely match ("an audit called X, with N assets, may cover these"), never as a fact. Read it with `get_campaign_audit` only if the person wants the why. Offer a new audit (section 3) when none looks like a match.
 
 ## 3. Run an audit: confirm first
 
-1. Call `start_campaign_audit` **without** `confirmed`. It starts nothing: it answers how many assets the selection names or matches, how many the audit would read, which are left out and why (not found, analysis not finished, no NIS, other purpose). Picked ids Neurons can't find must be dropped before starting.
+1. Call `start_campaign_audit` **without** `confirmed`. It starts nothing: it answers how many assets the selection names or matches, how many the audit would read, which are left out and why (not found, analysis not finished, no NIS). Picked ids Neurons can't find must be dropped before starting.
 2. Tell the person: the count, what's left out, and that the audit takes several minutes and shows in their company's Campaign Insights in the hub. Ask whether to start. If you don't know the person's persona yet (no word from them, and no `Person:` line naming one), ask it in the same turn. The `reading-neurons-results` skill's `references/personas.md` says how.
 3. Only after a clear yes, call it again with the same arguments and `confirmed: true`. If they want a different set, change the selection and check again.
 4. Call `wait_for_campaign_audit` with the audit id until it is done; each call waits about 25 seconds. Tell the person it is running while you wait. When it is done it answers the whole audit.
@@ -41,7 +41,7 @@ Once the assets are chosen (section 1), call `campaign_stats` first for "score t
 
 Mirror the hub's Campaign Insights report, which the audit tool's answer already follows. Keep this order, and leave a section out only when the audit has nothing for it. Draw it with the in-chat cards' visuals: `building-neurons-reports` `references/report-visuals.md` has them as snippets (gauge, band bar, ranked strip), says which field each shows and how a doc or deck draws it (a doc that draws charts draws them as its own charts, its "In a doc" section); its `references/report-skeleton.md` has the campaign skeleton.
 
-1. **Header.** The audit's title and "N creatives analysed". Then what the hub page leaves out but a report needs: the period (upload dates) or filter, the purpose, and the platforms with their counts.
+1. **Header.** The audit's title and "N creatives analysed". Then what the hub page leaves out but a report needs: the period (upload dates) or filter, the purpose when the audit has one, and the platforms with their counts.
 2. **Impact breakdown.** Neurons' headline sentence as the lead, and the average NIS as the gauge in its band colour ("6.3", Strong), cut to one decimal as the tool wrote it and never rounded up into the next band.
 3. **Band cards.** Minimal, Moderate, Strong and Outstanding, each with its range ("Score 3 – 4.9"), its count and its share ("12 creatives (10%)"), all from the tool, in the band colours: the band bar with its key, beside the gauge.
 4. **Distribution.** The NIS histogram under the cards: `references/nis-histogram.md` says how to draw it.
@@ -70,7 +70,7 @@ An audit write-up is the **HTML page** unless the person asks for a doc (or some
 - **Doc**: before writing a doc, read `references/doc-report.md` and follow it step by step: the band chart and the histogram as live charts in the band colours with no table repeating them, the ranking as one table with each asset's thumbnail, and every finding's example creatives as a thumbnail table. Tables stand in for the charts only when the doc has no charts.
 - **Chat answer**: the impact breakdown and band counts in a few lines. Then the top-priority power's (or leading) strength and weakness, with their example names and NIS. Offer the full report.
 
-An audit's assets share one purpose, so its report ranks them: the ranked strip of every scored asset in the audit's `media` list, after the distribution, number 1 first, with the NIS and band the audit gives (in a doc, the ranked list table in `references/doc-report.md`). For a campaign looked at with `campaign_stats` instead, rank only when the person asks ("score all 11 as one campaign") and the assets share one purpose, each NIS from `get_analysis_results`.
+An audit's report ranks its assets: the ranked strip of every scored asset in the audit's `media` list, after the distribution, number 1 first, with the NIS and band the audit gives (in a doc, the ranked list table in `references/doc-report.md`). For a campaign looked at with `campaign_stats` instead, rank only when the person asks ("score all 11 as one campaign"), each NIS from `get_analysis_results`. Either way, NIS is benchmarked by each asset's purpose: when the ranked assets mix brand building and conversion, say so above the ranking, since their scores aren't strictly like for like.
 
 Where you show per-metric scores as rows, draw them as metric bars (`report-visuals.md`, visual 8), with the benchmark range shaded when there is one. The histogram is only for the distribution of assets.
 
@@ -106,7 +106,7 @@ For "how do our 11 ads stack up against L'Oréal's 18?" or "a brand audit across
 
 ## Before you hand it over
 
-- The header names the selection: period or filter, purpose, asset count.
+- The header names the selection: period or filter, asset count, and the purpose when the audit has one.
 - The average NIS has its band colour. The band cards show count and share; they and the histogram match the tool's numbers.
 - The powers follow the tool's view: numbered with the top priority first, or in the fixed order without numbers.
 - Each finding card has its eyebrow, "x of y assets" from the tool, and up to three example images captioned with name and NIS, in the tool's order.

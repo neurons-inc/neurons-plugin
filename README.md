@@ -58,7 +58,7 @@ a command is blocked.
 ├── .mcp.json                    Claude server config
 ├── plugin.json                  ChatGPT and Codex manifest
 ├── mcp.json                     ChatGPT and Codex server config
-├── assets/icon.png
+├── assets/                      ChatGPT and Codex logo
 ├── LICENSE
 └── skills/
     ├── analysing-an-asset/SKILL.md
