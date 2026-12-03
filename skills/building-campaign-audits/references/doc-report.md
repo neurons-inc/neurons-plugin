@@ -60,7 +60,7 @@ Then make the thumbnails small: a doc image fills its cell, so set the # column'
 Every example creative appears as its image, in a table, never as a list of names or a full-width image with a caption.
 
 1. **Words first.** Write every section, each finding ending with its "Examples…" line and its recommendations.
-2. **Fetch.** `get_analysis_image_links` with the audit's example ids (the tool lists them) and every ranked asset's id and `views: ["original"]`, all in one call; it links 40 files per call and says which ids to call again with for the rest. Run each command it returns straight away, exactly as given, in the code sandbox: the links last 15 minutes. The doc can't take a link; it takes only files you upload.
+2. **Fetch.** `get_analysis_image_links` with the audit's example ids (the tool lists them) and every ranked asset's id and `views: ["original"]`, all in one call; it links 40 files per call and says which ids to call again with for the rest. Download what it lists straight away in the code sandbox, as the `building-neurons-reports` skill's `references/downloads.md` says: the links last 15 minutes. The doc can't take a link; it takes only files you upload.
 3. **Upload.** All saved files to the doc in one asset upload (your artifact tool's upload with the doc's link), so the person sees at most one approval. Then one `batch` that creates a blob per file, with no `origin` (the link was a credential).
 4. **Insert.** One `update` with an `insert` after each finding's "Examples…" line: a table, one column per example in the tool's order, names as the header row, the images in the next row, "NIS · band" in the row under them. An asset in several findings reuses its blob. Escape a `|` in a name as `\|`.
 

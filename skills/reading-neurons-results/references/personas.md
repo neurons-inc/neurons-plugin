@@ -18,7 +18,7 @@ When the person describes their role in their own words, take the closest person
 
 Ask only when the persona is unknown, and only where there are results to shape:
 
-- **Uploading local files:** right after the upload command has run, before you call `wait_for_analyses`. Neurons is analysing anyway, so the question costs no waiting.
+- **Uploading local files:** right after the upload has run, before you call `wait_for_analyses`. Neurons is analysing anyway, so the question costs no waiting.
 - **Assets already in Neurons** (picked, found or named): just before you show the first results.
 - **A campaign audit:** together with the "start the audit?" confirmation.
 - **A question with no results** ("what's cognitive demand?"): don't ask. Use the balanced default.

@@ -4,7 +4,7 @@ The chart the hub's video Metrics page shows, for a report: Focus, Cognitive Dem
 
 ## The data
 
-Draw it only from the frame scores files `get_video_timeline` downloads: one call for every video in the report with `download_frames: true`, then run the command it returns exactly as given. It saves `<asset>-frames.json` per video, with:
+Draw it only from the frame scores files `get_video_timeline` downloads: one call for every video in the report with `download_frames: true`, then download what it lists as `references/downloads.md` says. That saves `neurons-files/<asset>-frames.json` per video, with:
 
 - `fps` (24), `duration` in seconds, and `frames`: one row per frame, `[frame, focus, cognitive_demand, engagement, memory]`, the frame counted from 0 (it shows from `frame / fps` to `(frame + 1) / fps`), `null` where Neurons wrote no score.
 - `peaks` and `lows`: the moments, each a single frame (`metric`, `frame`, `start`, `end`, `timestamp` such as `0:23.4`, `value`), and `averages` over every frame.
@@ -25,7 +25,7 @@ Without a shell, or when the download fails and can't be fixed, chart the second
 
 Inside the report's `<div class="nv">`, the chart takes its text, grid and playhead colours from the palette in `report-visuals.md`, so it follows light and dark like the other visuals; the four metric colours stay as above.
 
-Put the original (or the attention heatmap video) from `get_analysis_video_links` above the chart, by the file name its command saved. One figure per video. The video's controls play and seek; clicking or dragging on the chart seeks the video too. With more than one of a video's files saved, the buttons switch between them at the same moment. Write the page with the placeholder `/*FRAMES:ad-frames.json*/null` (the frames file's saved name) as `data`, then splice the file in with the shell, as shown after the pattern.
+Put the original (or the attention heatmap video) from `get_analysis_video_links` above the chart, by the file name its download was saved under. One figure per video. The video's controls play and seek; clicking or dragging on the chart seeks the video too. With more than one of a video's files saved, the buttons switch between them at the same moment. Write the page with the placeholder `/*FRAMES:neurons-files/ad-frames.json*/null` (the frames file's saved path) as `data`, then splice the file in with the shell, as shown after the pattern.
 
 ```html
 <style>
@@ -44,8 +44,8 @@ Put the original (or the attention heatmap video) from `get_analysis_video_links
   .nvt-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; }
 </style>
 <figure class="nvt">
-  <div class="nvt-views"><button data-src="ad-original.mp4" aria-pressed="true">Original</button><button data-src="ad-attention.mp4" aria-pressed="false">Attention</button></div>
-  <video src="ad-original.mp4" controls playsinline preload="metadata"></video>
+  <div class="nvt-views"><button data-src="neurons-files/ad-original.mp4" aria-pressed="true">Original</button><button data-src="neurons-files/ad-attention.mp4" aria-pressed="false">Attention</button></div>
+  <video src="neurons-files/ad-original.mp4" controls playsinline preload="metadata"></video>
   <svg role="img" aria-label="Focus, Cognitive Demand, Engagement and Memory for every frame"></svg>
   <div class="nvt-legend"></div>
   <figcaption>Neurons' scores for every frame. ▲ peak, ▼ low.</figcaption>
@@ -53,7 +53,7 @@ Put the original (or the attention heatmap video) from `get_analysis_video_links
 <script>
 (() => {
   // The frames file get_video_timeline downloaded, spliced in by the shell (see below); never typed by hand.
-  const data = /*FRAMES:ad-frames.json*/null;
+  const data = /*FRAMES:neurons-files/ad-frames.json*/null;
   const fig = document.currentScript.previousElementSibling; // the <figure> just above
   const video = fig.querySelector('video'), svg = fig.querySelector('svg');
   const M = [['focus', 'Focus', '#E3A500'], ['cognitive_demand', 'Cognitive Demand', '#8255E8'], ['engagement', 'Engagement', '#2F7FE0'], ['memory', 'Memory', '#E5476B']];
@@ -111,10 +111,10 @@ Put the original (or the attention heatmap video) from `get_analysis_video_links
 </script>
 ```
 
-Then splice each video's frames file into the page, in the folder where the downloads saved it. Name the page and the file by the names you and the download command chose, single-quoted, never by an asset name from the results:
+Then splice each video's frames file into the page, in the folder where the downloads saved it. Name the page and the file by the names you chose and the downloads were saved under, single-quoted, never by an asset name from the results:
 
 ```bash
-python3 - 'report.html' 'ad-frames.json' <<'PY'
+python3 - 'report.html' 'neurons-files/ad-frames.json' <<'PY'
 import sys
 page, frames = sys.argv[1], sys.argv[2]
 html = open(page).read()
@@ -134,7 +134,7 @@ A doc or a deck can't play the video, so the chart goes in as an image: the same
 
 ```python
 import json, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-v = json.load(open("ad-frames.json"))  # the frames file get_video_timeline's command saved
+v = json.load(open("neurons-files/ad-frames.json"))  # the frames file downloaded for get_video_timeline
 M = [("focus", "Focus", "#E3A500"), ("cognitive_demand", "Cognitive Demand", "#8255E8"), ("engagement", "Engagement", "#2F7FE0"), ("memory", "Memory", "#E5476B")]
 fig, ax = plt.subplots(figsize=(10, 3.5), dpi=160)
 for i, (k, name, c) in enumerate(M, start=1):
@@ -152,4 +152,4 @@ ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=4, frameon=False
 fig.savefig("video-metrics.png", bbox_inches="tight")
 ```
 
-Use the file name the download command saved, single-quoted; never pass asset names through the shell. Without Python, draw the same chart as an SVG and convert it, or use the doc's own chart with the four series (a doc's chart may need the frames thinned: keep every frame's highest and lowest value per tenth of a second rather than dropping frames). Beside the chart, put the `get_video_stills` stills of the marked moments (original, attention and fog at each, side by side) and name those moments in the finding cards by their timestamp ("Memory peaks at 0:23.4, when the product is on screen").
+Use the file name the download was saved under, single-quoted; never pass asset names through the shell. Without Python, draw the same chart as an SVG and convert it, or use the doc's own chart with the four series (a doc's chart may need the frames thinned: keep every frame's highest and lowest value per tenth of a second rather than dropping frames). Beside the chart, put the `get_video_stills` stills of the marked moments (original, attention and fog at each, side by side) and name those moments in the finding cards by their timestamp ("Memory peaks at 0:23.4, when the product is on screen").

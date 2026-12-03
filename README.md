@@ -34,8 +34,8 @@ sign in with your Neurons account:
 
 ## Uploads and downloads
 
-The plugin has no local helper. To analyse local files (images, videos and GIF files, up to 25 at once), Claude runs the one
-command `create_upload` returns, so the files go from your machine straight to Neurons, into the `MCP`
+The plugin has no local helper. To analyse local files (images, videos and GIF files, up to 25 at once), Claude fills the links
+`create_upload` hands out into the commands written out in the skills, so the files go from your machine straight to Neurons, into the `MCP`
 folder of your private workspace in the company you choose. Heatmaps for reports
 are downloaded the same way. This needs a shell (Claude Code, the desktop Code tab or Cowork). In chat,
 the in-chat uploader takes images (JPEG, PNG and WebP); videos and GIF files need a shell.

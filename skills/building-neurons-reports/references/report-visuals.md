@@ -24,7 +24,7 @@ Each visual says its values in text too (a label, a table or an `aria-label`), s
 | `compare_groups`: `warnings` | a "Check first" box above everything else |
 | `compare_groups`: `notAvailable`, `withoutBenchmarks`, `missingFeatures` | short notes under the last visual |
 
-Thumbnails (6, 7) are each asset's `original` from the one `get_analysis_image_links` call the report makes anyway (SKILL.md section 5), by the file name its command saved. A video's thumbnail is its 0:00.5 frame: fine as a thumbnail, never as a finding's image.
+Thumbnails (6, 7) are each asset's `original` from the one `get_analysis_image_links` call the report makes anyway (SKILL.md section 5), by the name its download was saved under (`neurons-files/<name>`). A video's thumbnail is its 0:00.5 frame: fine as a thumbnail, never as a finding's image.
 
 ## The palette
 
