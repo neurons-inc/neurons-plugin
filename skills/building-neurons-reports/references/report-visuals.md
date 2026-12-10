@@ -19,6 +19,7 @@ Each visual says its values in text too (a label, a table or an `aria-label`), s
 | `compare_groups`: `groups[].meanNis`, `band`, `nisN`, `count` | 1 Gauge per group, captioned "over nisN of count" |
 | `compare_groups`: `metrics[]`, and `groups[].metrics[].mean`, `n`, `missing` | 3 Radar with its table |
 | `compare_groups`: `differences[].nis` and `differences[].metrics[].diff` | 4 Difference chips |
+| computed from `get_analysis_results` of two versions of one ad: the NIS and each metric, After minus Before, each value as the tool wrote it, rounded once to one decimal | 4 Difference chips, "After minus Before" |
 | `compare_groups`: `groups[].splits` and `differences[].splits` | 5 Split rows |
 | `compare_groups`: `fixFirst[]` | 6 Fix-first list |
 | `compare_groups`: `warnings` | a "Check first" box above everything else |
